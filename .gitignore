@@ -1,0 +1,15 @@
+# game data and build outputs are never committed
+*.bin
+*.iso
+*.cue
+*.mov
+*.mp4
+*.wav
+build/
+work/*
+!work/subs_*.tsv
+ref/
+Tengai Makyou - Dennou Karakuri Kakutouden (Japan)/
+Screenshot*
+__pycache__/
+.DS_Store
