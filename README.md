@@ -107,3 +107,7 @@ The translations live in `work/subs_t04.tsv` to `work/subs_t13.tsv`, one file pe
 clip, the start and end times, and the text.
 
 No game data is included in this repository.
+
+## License
+
+The tools, notes and translation are released under the [MIT License](LICENSE). Tengai Makyou: Dennou Karakuri Kakutouden is © Hudson Soft / Red; this project contains no game data.
