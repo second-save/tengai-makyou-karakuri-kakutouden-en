@@ -58,7 +58,7 @@ Offsets, size fields and the index table stay untouched, so streaming timing is 
 - Build track 02: title_patch.py t02d.iso t02d_en.iso → title_menu.py t02d_en.iso t02d_en_spr.iso →
   menu_patch.py t02d_en_spr.iso t02d_en_menu.iso → options_head.py t02d_en_menu.iso t02d_en_opt.iso prev.png →
   select_names.py t02d_en_opt.iso t02d_en_sel.iso prev.png → fight_labels.py t02d_en_sel.iso t02d_en_fight.iso prev.png →
-  `rebuild_bin.py orig02.bin t02d_en_fight.iso out.bin 225`.
+  credits_patch.py t02d_en_fight.iso t02d_en_credits.iso → `rebuild_bin.py orig02.bin t02d_en_credits.iso out.bin 225`.
 - Fight labels (moves 攻撃 防御 回避 挑発 回復 技 術, results 勝利 圧勝 辛勝 引き分け 敗北 惨敗): two vdcpack mode-3 streams
   of 64 cells read back to back, results then moves, at track-2 0x237414 and 0x3473F4 (each after a 786-byte table).
   Label = sprites k, k+4 side by side; colours fill 1, edge 12, outline 15. The game reads the second stream where
@@ -67,7 +67,13 @@ Offsets, size fields and the index table stay untouched, so streaming timing is 
   Moves verified in Mednafen (attract demo); results not yet seen.
 - Attract demo: left idle, the title runs a CPU fight after ~150 s, so `mednafen -qtrecord out.mov disc.cue` records a
   fight with no input (kill with SIGTERM to finalize).
-- Ending staff credits are Shift-JIS strings around track-2 0x1F5100 (translatable, not done).
+- Ending credits: ending overlay = track-2 0x1F2000 (u32 size 0x38C48, then code; RAM 0x40000). One credit line per
+  u32 pointer in the table at 0x1F6E9C..0x1F71B0, into a pool of NUL-terminated Shift-JIS strings (0x1F4BD0..0x1F5333);
+  a piece starting with '@@' continues the previous line ('@@©' and '@@㈱' live at RAM 0x451B4 / 0x451B9).
+  `tools/credits_patch.py` rebuilds the pool in English and repoints the table (line count, so timing, unchanged);
+  roles/names indented 2/6 full-width spaces instead of 4/8 to fit the bytes. Not seen in the emulator (needs a cleared game).
+  Overlays start with a u32 size then `00 a8` (jr): track-2 sectors 0x42 0x4a 0x5a(title) 0x8a(options) 0xaa(select)
+  0x2e4 0x304 0x364 0x3e4(ending) 0x464 0x484. How the boot program picks them was not found.
 - Options menu: Shift-JIS lines ending in `\n\0`, one pointer per line, printed with "%s" into a text window;
   two copies (0x3E114 without the rounds line, 0x462E2 with it; button names Ⅰボタン.. at 0x40360 / 0x486C8).
   Font: full-width 12 px, half-width ASCII 8 px, so same-byte-length English wraps and scrolls the window (seen in

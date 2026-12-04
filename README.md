@@ -25,6 +25,7 @@ The original Japanese voices are untouched.
 - **Fights:** the move labels that pop up over each fighter (Attack, Guard, Dodge, Taunt, Recover, Special, Magic)
   and the round results (Victory, Great Win, Close Win, Draw, Defeat, Routed).
   The 天外魔境 plaque above the fight is the game's logo and is kept.
+- **Ending credits:** cast and staff, with the names romanized (given name first).
 
 自来也 is written Ziria, his official English name.
 
@@ -86,7 +87,8 @@ Alt+Shift+1 in the emulator, or edit the `pcfx.input.port1.gamepad.*` lines in `
 
 ## Known limitations
 
-- The ending staff credits are still in Japanese.
+- The ending credits have not been seen in the emulator yet (it takes a cleared game). Some name readings are
+  unconfirmed and marked `# REVIEW` in `tools/credits_patch.py`.
 - The round result labels (Victory, Defeat...) have not been seen in the emulator yet; the move labels have.
 - A few lines were translated from unclear audio. They are marked `# REVIEW` in `work/subs_*.tsv`, and corrections are welcome.
 - Shouts and grunts during moves are not subtitled.
@@ -100,7 +102,7 @@ the graphics packer the menus use. The Python tools in `tools/` decode and re-en
   The timing and the disc layout stay the same.
 - `opening_title.py` and `opening_names.py` engrave the title and caption the opening movie.
 - `title_patch.py`, `title_menu.py`, `menu_patch.py`, `options_head.py`, `select_names.py` and `fight_labels.py`
-  handle the title, menus, Options screen, name plates and fight labels.
+  handle the title, menus, Options screen, name plates and fight labels; `credits_patch.py` the ending credits.
 - `rebuild_bin.py` writes the data back into the raw `.bin` and regenerates the EDC/ECC.
 
 The translations live in `work/subs_t04.tsv` to `work/subs_t13.tsv`, one file per character track. Each line gives the
