@@ -33,13 +33,16 @@ The original Japanese voices are untouched.
 
 | | |
 |---|---|
-| ![Title](docs/title.png) | ![Opening, Ziria](docs/opening_ziria.png) |
-| ![Opening, Nekohime & Otama](docs/opening_nekohime.png) | ![Opening, Sengoku Manjimaru](docs/opening_sengoku.png) |
+| ![Title](docs/title.png) | ![Mode select](docs/mode_select.png) |
+| ![Player select](docs/player_select.png) | ![VS screen](docs/vs_screen.png) |
+| ![Fight intro with subtitle](docs/fight_intro_sub.png) | ![Fight quote with subtitle](docs/fight_quote_sub.png) |
+| ![Opening, Ziria](docs/opening_ziria.png) | ![Opening, Sengoku Manjimaru](docs/opening_sengoku.png) |
+| ![Opening, Nekohime & Otama](docs/opening_nekohime.png) | |
 | ![Fight: Guard / Special](docs/fight_guard_special.png) | ![Fight: Attack / Guard](docs/fight_attack_guard.png) |
 | ![Ziria intro](docs/sub_ziria.png) | ![Ziria win quote](docs/sub_ziria_win.png) |
 | ![Nekohime intro](docs/sub_nekohime.png) | ![Nekohime intro GIF](docs/sub_nekohime.gif) |
 
-The title, opening and fight shots were captured in Mednafen. The character scenes are rendered from the patched disc's video data.
+The title, menus, opening and fight shots were captured in Mednafen. The character scenes are rendered from the patched disc's video data.
 
 ## Applying the patch
 
@@ -87,6 +90,7 @@ Alt+Shift+1 in the emulator, or edit the `pcfx.input.port1.gamepad.*` lines in `
 
 ## Known limitations
 
+- The round call at the start of each round (一本目, "first round") is still in Japanese.
 - The ending credits have not been seen in the emulator yet (it takes a cleared game). Some name readings are
   unconfirmed and marked `# REVIEW` in `tools/credits_patch.py`.
 - The round result labels (Victory, Defeat...) have not been seen in the emulator yet; the move labels have.
